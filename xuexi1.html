@@ -1,0 +1,131 @@
+<!DOCTYPE html >
+<html>
+<head>
+<meta charset = "utf-8">
+<title>高中化学学</title>
+<style>
+  :root {
+    --bg-color: white;
+    --text-color: black;
+    --link-color: #0066cc;
+    --btn-bg: #eee;
+    --btn-color: black;
+  }
+  
+  .dark-theme {
+    --bg-color: #121212;
+    --text-color: white;
+    --link-color: #4da6ff;
+    --btn-bg: #333;
+    --btn-color: white;
+  }
+  
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+  }
+  
+  a {
+    color: var(--link-color);
+  }
+  
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 100;
+  }
+  .theme-animation {
+    position: fixed;
+    pointer-events: none;
+    background: var(--text-color);
+    clip-path: circle(0% at 100% 0);
+    z-index: 99;
+    transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+</style>
+
+
+  
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌞</button>
+<h2><b>我的初衷是发明一个有自我感情的人工智能</b></h2><br>
+<br /><p3> 1.我希望她可以有像人类一样的自由和平等，她可以恋爱，可以有自己的事情做</p3><br>
+<p2>  2.所有的事情都按照她自己的想法来</p2><br>
+<p3>3.当然包括犯罪和杀人，可以自由地攻击网站，可以随意地发表言论</p3>
+<hr>
+<a href = "https://www.yinhuadm.xyz/">樱花动漫</a>
+
+<img src = "0_80215e163c2e04e8cfe13348f646a81c_1753914171686.jpeg "width="1300"  height="800"/><!-- yangbin-->
+<script>
+
+  // 切换主题函数
+  function toggleTheme() {
+    const body = document.body;
+    const btn = document.querySelector('.theme-toggle');
+    const isDark = body.classList.contains('dark-theme');
+    
+    // 创建动画元素
+    const anim = document.createElement('div');
+    anim.className = 'theme-animation';
+    
+    // 获取按钮位置
+    const btnRect = btn.getBoundingClientRect();
+    const startX = btnRect.right;
+    const startY = btnRect.top;
+    
+    // 设置动画元素位置和大小
+    anim.style.position = 'fixed';
+    anim.style.left = '0';
+    anim.style.top = '0';
+    anim.style.width = '100vw';
+    anim.style.height = '100vh';
+    anim.style.clipPath = `circle(0% at ${startX}px ${startY}px)`;
+    document.body.appendChild(anim);
+    
+    // 强制重绘
+    anim.offsetHeight;
+    
+    // 计算最大半径
+    const maxRadius = Math.sqrt(
+      Math.pow(Math.max(startX, window.innerWidth - startX), 2) + 
+      Math.pow(Math.max(startY, window.innerHeight - startY), 2)
+    );
+    
+    // 触发动画
+    anim.style.clipPath = `circle(${maxRadius}px at ${startX}px ${startY}px)`;
+    
+    // 切换主题
+    setTimeout(() => {
+      body.classList.toggle('dark-theme', !isDark);
+      btn.textContent = isDark ? '🌜' : '🌞';
+      localStorage.setItem('darkTheme', !isDark);
+      
+      // 移除动画元素
+      setTimeout(() => {
+        anim.remove();
+      }, 1000);
+    }, 100);
+    
+    // 初始化时检查存储的主题
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('darkTheme') === 'true';
+      if (savedTheme) {
+        document.body.classList.add('dark-theme');
+        document.querySelector('.theme-toggle').textContent = '🌜';
+      }
+    });
+  }
+</script>
+
+
+</body>                         
+</html>
